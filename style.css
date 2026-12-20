@@ -96,7 +96,7 @@ section:last-of-type {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 8px 20px;
   margin-bottom: clamp(28px, 4vw, 48px)
 }
 
@@ -651,6 +651,13 @@ footer {
   .meas {
     grid-template-columns: 1fr
   }
+
+  .sh {
+    gap: 8px 16px;
+  }
+
+
+
 }
 
 /* ---------- Large screens ---------- */

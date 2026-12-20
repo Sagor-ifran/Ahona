@@ -96,7 +96,7 @@ section:last-of-type {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 8px 18px;
   margin-bottom: clamp(28px, 4vw, 48px)
 }
 
@@ -149,10 +149,10 @@ section:last-of-type {
 }
 
 .roles {
-    margin-top: 24px;
-    font-family: "DM Serif Display", serif;
-    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
-    color: var(--accent);
+  margin-top: 24px;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  color: var(--accent);
 }
 
 .roles span {
@@ -551,9 +551,24 @@ footer {
     font-size: 16px
   }
 
-  .top{flex-wrap:nowrap;gap:0 10px;padding-top:20px;font-size:.58rem;letter-spacing:.04em}
-  .top strong{letter-spacing:.08em;white-space:nowrap}
-  .top nav{flex-wrap:nowrap;gap:0 9px;white-space:nowrap}
+  .top {
+    flex-wrap: nowrap;
+    gap: 0 10px;
+    padding-top: 20px;
+    font-size: 10px;
+    letter-spacing: .04em
+  }
+
+  .top strong {
+    letter-spacing: .08em;
+    white-space: nowrap
+  }
+
+  .top nav {
+    flex-wrap: nowrap;
+    gap: 0 9px;
+    white-space: nowrap
+  }
 
   .vgrid {
     grid-template-columns: repeat(2, 1fr);
@@ -576,6 +591,45 @@ footer {
     font-size: .7rem;
     letter-spacing: .06em
   }
+
+  /* mobile gallery: 1 on top, 2 side by side, then 2 stacked */
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: auto
+  }
+
+  .g {
+    aspect-ratio: 4/5
+  }
+
+  .g:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1
+  }
+
+  .g:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2
+  }
+
+  .g:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2
+  }
+
+  .g:nth-child(3) {
+    grid-column: 1 / 3;
+    grid-row: 3;
+    aspect-ratio: 4/3
+  }
+
+  .g:nth-child(5) {
+    grid-column: 1 / 3;
+    grid-row: 4;
+    aspect-ratio: 4/3
+  }
+
 }
 
 /* ---------- Very small phones ---------- */
@@ -586,9 +640,9 @@ footer {
 }
 
 @media (max-width:380px) {
-
-    .top{font-size:.5rem;gap:0 6px}
-  .top nav{gap:0 6px}
+  .top nav {
+    gap: 0 6px
+  }
 
   .vgrid {
     grid-template-columns: 1fr
